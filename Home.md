@@ -1,5 +1,7 @@
 # GDMatrix
 
-## What is it?
+## Introduction
+GDMatrix is an open source document management system.
 
-## Requirements
+
+## System requirements
