@@ -1,8 +1,16 @@
 # GDMatrix
 
 ## Introduction
-GDMatrix is an open source document management system that offers an integrated set of services and applications aimed at meeting the management needs of complex organizations, such as public administrations.
+GDMatrix is a modular document management system that provides an integrated set of services and applications designed to meet the requirements of public administrations.
 
+It has a highly customizable web user interface based on [JSF](https://jakarta.ee/specifications/faces/) and all its functionality is exposed through a web service API to facilitate the integration with other systems.
 
+## Data model
+
+## Architecture
 
 ## System requirements
+
+## Installation
+
+## Configuration
