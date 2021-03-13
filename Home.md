@@ -33,6 +33,16 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 
 ## System requirements
 
+* A server with 4Gb+ RAM that supports Java version 8 (Windows, Linux or Mac)
+* A relational database with a JDBC driver (Oracle, Postgres).
+* Apache tomcat 8+ (or other J2EE web container) 
+
 ## Installation
+
+`git clone https://github.com/gdmatrix/gdmatrix`
+
+`mvn -Dmaven.test.skip=true -Pgen-binaries clean install`
+
+The build process generates a war file in `gdmatrix-web/target`
 
 ## Configuration
