@@ -6,6 +6,22 @@ GDMatrix is a modular document management system that provides an integrated set
 It has a highly customizable web user interface based on [JSF](https://jakarta.ee/specifications/faces/) and all its functionality is exposed through a web service API to facilitate the integration with other systems.
 
 ## Features
+* Definition of custom object types amb their metadata through the dictionary module.
+* Inheritance of metadata between object types.
+* Stores all document data (content and properties) into a relational database.
+* Independent of database vendor because data persistence is implemented with [JPA](https://www.eclipse.org/eclipselink/).
+* Search for documents by their content (for Oracle databases)
+* Automatic document format identification through the [DROID](https://www.nationalarchives.gov.uk/information-management/manage-information/preserving-digital-records/droid/) library.
+* Multiple historical schemes of document classification.
+* Advanced document/file policy management module.
+* Workflow module with a web user interface.
+* Web content management module based on [JSF](https://jakarta.ee/specifications/faces/) technology for the creation of web sites.
+* Multi technology reporting module (JasperReports, TemplateReports, etc.).
+* Modular design: each module may admit multiple implementations.
+* Web service interface for all modules implemented with [JAX-WS](https://javaee.github.io/metro-jax-ws/).
+* Multi-platform: supported on all platforms where Java 8 is available.
+* Java Desktop IDE for content production (workflow, forms, scripts, batch tasks, etc.)
+* Open source: offered with EUPL1.1 and LGPLv3 licences.
 
 ## Architecture
 
