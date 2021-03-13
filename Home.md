@@ -5,9 +5,11 @@ GDMatrix is a modular document management system that provides an integrated set
 
 It has a highly customizable web user interface based on [JSF](https://jakarta.ee/specifications/faces/) and all its functionality is exposed through a web service API to facilitate the integration with other systems.
 
-## Data model
+## Features
 
 ## Architecture
+
+## Data model
 
 ## System requirements
 
