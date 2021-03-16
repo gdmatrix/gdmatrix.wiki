@@ -13,7 +13,7 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 * Search for documents by their content (for Oracle databases)
 * Automatic document format identification through the [DROID](https://www.nationalarchives.gov.uk/information-management/manage-information/preserving-digital-records/droid/) library.
 * Multiple historical schemes of document classification.
-* Advanced document/file policy management module.
+* Advanced policy management module that allows the transfer and re-signing of documents.
 * Workflow module with a web user interface.
 * Suport for XAdES and PAdES signatures.
 * Web content management module based on [JSF](https://jakarta.ee/specifications/faces/) technology for the creation of web sites.
@@ -35,7 +35,7 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 
 * A server with 4Gb+ RAM that supports Java version 8 (Windows, Linux or Mac)
 * A relational database with a JDBC driver (Oracle, Postgres).
-* Apache tomcat 8+ (or other J2EE web container) 
+* Apache tomcat 8+ (or other J2EE web container that supports the servlet specification 3.1+) 
 
 ## Installation
 
