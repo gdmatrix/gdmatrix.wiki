@@ -27,31 +27,31 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 
 ## Architecture
 
-![GDMatrix architecture](http://www.santfeliu.cat/documents/3786825/gdmatrix_arch.png)
+![GDMatrix architecture](https://www.santfeliu.cat/documents/3786825/gdmatrix_arch.png)
 
 **Base modules:**
-* security : users and roles
-* kernel: person and addreces
-* dic: dictionary of objects
-* workflow: workflows
+* [security](https://www.santfeliu.cat/wsdoc/security.html) : users and roles
+* [kernel](https://www.santfeliu.cat/wsdoc/kernel.html): person and addreces
+* [dic](https://www.santfeliu.cat/wsdoc/dic.html): dictionary of objects
+* [workflow](https://www.santfeliu.cat/wsdoc/security.html): workflows
 
 **Document management modules:**
-* doc: documents
-* cases: files (case files)
-* classif : classification schemes
-* policy: document/case management policies
-* signature: digital signature generation and validation
+* [doc](https://www.santfeliu.cat/wsdoc/doc.html): documents
+* [cases](https://www.santfeliu.cat/wsdoc/cases.html): files (case files)
+* [classif](https://www.santfeliu.cat/wsdoc/classif.html) : classification schemes
+* [policy](https://www.santfeliu.cat/wsdoc/policy.html): document/case management policies
+* [signature](https://www.santfeliu.cat/wsdoc/policy.html): digital signature generation and validation
 
 **Web management modules:**
-* cms: web structure
-* agenda : agenda events
-* news : news
-* forum: forums
+* [cms](https://www.santfeliu.cat/wsdoc/cms.html): web structure
+* [agenda](https://www.santfeliu.cat/wsdoc/agenda.html) : agenda events
+* [news](https://www.santfeliu.cat/wsdoc/news.html) : news
+* [forum](https://www.santfeliu.cat/wsdoc/forum.html): forums
 
 **Data processing and analytics modules:**
-* reports: reporting
-* job : batch jobs
-* sql: direct database access
+* [report](https://www.santfeliu.cat/wsdoc/report.html): reporting
+* [job](https://www.santfeliu.cat/wsdoc/job.html) : batch jobs
+* [sql](https://www.santfeliu.cat/wsdoc/sql.html): direct database access
 
 
 ## Data model
