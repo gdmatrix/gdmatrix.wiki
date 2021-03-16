@@ -47,6 +47,7 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 * [agenda](https://www.santfeliu.cat/wsdoc/agenda.html) : agenda events
 * [news](https://www.santfeliu.cat/wsdoc/news.html) : news
 * [forum](https://www.santfeliu.cat/wsdoc/forum.html): forums
+* [feed](https://www.santfeliu.cat/wsdoc/feed.html): feeds
 
 **Data processing and analytics modules:**
 * [report](https://www.santfeliu.cat/wsdoc/report.html): reporting
