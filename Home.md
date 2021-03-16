@@ -56,6 +56,11 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 
 ## Data model
 
+## Applications
+* [GDMatrix web](gdmatrix_web)
+* [GDMatrix IDE](gdmatrix_ide)
+* [GDMatrix Client](gdmatrix_client)
+
 ## System requirements
 
 * A server with 4Gb+ RAM that supports Java version 8 (Windows, Linux or Mac)
