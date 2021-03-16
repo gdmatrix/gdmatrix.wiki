@@ -57,9 +57,9 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 ## Data model
 
 ## Applications
-* [GDMatrix web](GDMatrix web)
-* [GDMatrix IDE](GDMatrix IDE)
-* [GDMatrix Client](GDMatrix client)
+* [GDMatrix web](gdmatrix_web)
+* [GDMatrix IDE](gdmatrix_ide)
+* [GDMatrix Client](gdmatrix_client)
 
 ## System requirements
 
