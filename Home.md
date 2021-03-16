@@ -29,6 +29,31 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 
 ![GDMatrix architecture](http://www.santfeliu.cat/documents/3786825/gdmatrix_arch.png)
 
+**Base modules:**
+* security : users and roles
+* kernel: person and addreces
+* dic: dictionary of objects
+* workflow: workflows
+
+**Document management modules:**
+* doc: documents
+* cases: files (case files)
+* classif : classification schemes
+* policy: document/case management policies
+* signature: digital signature generation and validation
+
+**Web management modules:**
+* cms: web structure
+* agenda : agenda events
+* news : news
+* forum: forums
+
+**Data processing and analytics modules:**
+* reports: reporting
+* job : batch jobs
+* sql: direct database access
+
+
 ## Data model
 
 ## System requirements
