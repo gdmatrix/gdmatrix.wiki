@@ -83,3 +83,9 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 The build process generates a war file in `gdmatrix-web/target`
 
 ## Configuration
+
+## Releases
+
+Since 2021, two versions are release each year. The first one (YY.1) on April and the second one (YY.2) on October.
+
+[Releases page](https://github.com/gdmatrix/gdmatrix/releases)
