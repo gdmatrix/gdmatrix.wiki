@@ -29,33 +29,33 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 
 ![GDMatrix architecture](https://www.santfeliu.cat/documents/3786825/gdmatrix_arch.png)
 
-### General principles:
+### General principles
 * The modules are independent of each other. When a module claims data from another, it has to do so through its web service interface.  
 * All entities in a module are identified by a globalId that is represented by a string. The internal format of this globalId is dependant of the module implementation.
 
-### Module organization:
+### Module organization
 
-#### Base modules:
+#### Base modules
 * [security](https://www.santfeliu.cat/wsdoc/security.html) : users and roles
 * [kernel](https://www.santfeliu.cat/wsdoc/kernel.html): person and addreces
 * [dic](https://www.santfeliu.cat/wsdoc/dic.html): dictionary of objects
 * [workflow](https://www.santfeliu.cat/wsdoc/security.html): workflows
 
-#### Document management modules:
+#### Document management modules
 * [doc](https://www.santfeliu.cat/wsdoc/doc.html): documents
 * [cases](https://www.santfeliu.cat/wsdoc/cases.html): files (case files)
 * [classif](https://www.santfeliu.cat/wsdoc/classif.html) : classification schemes
 * [policy](https://www.santfeliu.cat/wsdoc/policy.html): document/case management policies
 * [signature](https://www.santfeliu.cat/wsdoc/policy.html): digital signature generation and validation
 
-#### Web management modules:
+#### Web management modules
 * [cms](https://www.santfeliu.cat/wsdoc/cms.html): web structure
 * [agenda](https://www.santfeliu.cat/wsdoc/agenda.html) : agenda events
 * [news](https://www.santfeliu.cat/wsdoc/news.html) : news
 * [forum](https://www.santfeliu.cat/wsdoc/forum.html): forums
 * [feed](https://www.santfeliu.cat/wsdoc/feed.html): feeds
 
-#### Data processing and analytics modules:
+#### Data processing and analytics modules
 * [report](https://www.santfeliu.cat/wsdoc/report.html): reporting
 * [job](https://www.santfeliu.cat/wsdoc/job.html) : batch jobs
 * [sql](https://www.santfeliu.cat/wsdoc/sql.html): direct database access
@@ -74,6 +74,12 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 * A relational database with a JDBC driver (Oracle, Postgres).
 * Apache tomcat 8+ (or other J2EE web container that supports the servlet specification 3.1+) 
 
+## Releases
+
+Since 2021, two versions are released each year. The first one (YY.1) on April and the second one (YY.2) on October.
+
+[Releases page](https://github.com/gdmatrix/gdmatrix/releases)
+
 ## Installation
 
 `git clone https://github.com/gdmatrix/gdmatrix`
@@ -84,8 +90,3 @@ The build process generates a war file in `gdmatrix-web/target`
 
 ## Configuration
 
-## Releases
-
-Since 2021, two versions are released each year. The first one (YY.1) on April and the second one (YY.2) on October.
-
-[Releases page](https://github.com/gdmatrix/gdmatrix/releases)
