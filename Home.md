@@ -29,27 +29,32 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 
 ![GDMatrix architecture](https://www.santfeliu.cat/documents/3786825/gdmatrix_arch.png)
 
-**Base modules:**
+### General principles:
+* The modules are independent of each other. When a module claims data from another, it has to do so through its web service interface.  
+
+### Module organization:
+
+#### Base modules:
 * [security](https://www.santfeliu.cat/wsdoc/security.html) : users and roles
 * [kernel](https://www.santfeliu.cat/wsdoc/kernel.html): person and addreces
 * [dic](https://www.santfeliu.cat/wsdoc/dic.html): dictionary of objects
 * [workflow](https://www.santfeliu.cat/wsdoc/security.html): workflows
 
-**Document management modules:**
+#### Document management modules:
 * [doc](https://www.santfeliu.cat/wsdoc/doc.html): documents
 * [cases](https://www.santfeliu.cat/wsdoc/cases.html): files (case files)
 * [classif](https://www.santfeliu.cat/wsdoc/classif.html) : classification schemes
 * [policy](https://www.santfeliu.cat/wsdoc/policy.html): document/case management policies
 * [signature](https://www.santfeliu.cat/wsdoc/policy.html): digital signature generation and validation
 
-**Web management modules:**
+#### Web management modules:
 * [cms](https://www.santfeliu.cat/wsdoc/cms.html): web structure
 * [agenda](https://www.santfeliu.cat/wsdoc/agenda.html) : agenda events
 * [news](https://www.santfeliu.cat/wsdoc/news.html) : news
 * [forum](https://www.santfeliu.cat/wsdoc/forum.html): forums
 * [feed](https://www.santfeliu.cat/wsdoc/feed.html): feeds
 
-**Data processing and analytics modules:**
+#### Data processing and analytics modules:
 * [report](https://www.santfeliu.cat/wsdoc/report.html): reporting
 * [job](https://www.santfeliu.cat/wsdoc/job.html) : batch jobs
 * [sql](https://www.santfeliu.cat/wsdoc/sql.html): direct database access
