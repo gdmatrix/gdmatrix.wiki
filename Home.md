@@ -60,8 +60,10 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 * [job](https://www.santfeliu.cat/wsdoc/job.html) : batch jobs
 * [sql](https://www.santfeliu.cat/wsdoc/sql.html): direct database access
 
+## Conceptual model
+The GDMatrix conceptual model is inspired by the MoReq2 specification.
 
-## Data model
+![Conceptual model](https://www.santfeliu.cat/documents/3799811/model.png)
 
 ## Applications
 * [GDMatrix web](GDMatrix-web)
