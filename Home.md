@@ -31,7 +31,8 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 
 ### General principles
 * GDMatrix offers a new way to access information, which is standard, comprehensive, technology-neutral, and independent of the underlying infrastructure.
-* The modules are designed to be independent of each other. When a module claims data from another, it has to do so through its web service interface.  
+* The GDMatrix modules are based on a conceptual model (entities) and not on a physical model (tables).
+* These modules are designed to be independent of each other. When a module claims data from another, it has to do so through its web service interface.  
 * All entities in a module are identified by a globalId that is represented by a string. The internal format of this globalId is dependant of the module implementation.
 
 ### Module organization
