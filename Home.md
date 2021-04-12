@@ -18,7 +18,7 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 * Suport for XAdES and PAdES signatures.
 * Web content management module based on [JSF](https://jakarta.ee/specifications/faces/) technology for the creation of web sites.
 * Multi technology reporting module (JasperReports, TemplateReports, etc.).
-* Modular design: each module may admit multiple implementations.
+* Modular design: module interfaces are designed to admit multiple implementations.
 * Web service interface for all modules implemented with [JAX-WS](https://javaee.github.io/metro-jax-ws/).
 * Multi-platform: supported on all platforms where Java 8 is available.
 * GDMatrix IDE desktop application for developing workflows, forms, scripts, reports and batch tasks.
@@ -94,3 +94,4 @@ The build process generates a war file in `gdmatrix-web/target`
 
 ## Configuration
 
+TODO...
