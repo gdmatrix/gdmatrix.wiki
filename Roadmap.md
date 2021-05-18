@@ -7,15 +7,15 @@
 * Update version of DROID library.
 
 ### Release 21.2 (October 2021)
-* Build the maven project with OpenJDK 11.
 * New user interface for cases/doc/kernel using PrimeFaces components.
 * Simplify object beans configuration in CMS module. Single object bean with multiple tabs.
 * Replace MyFaces components with PrimeFaces components.
 
 ### Release 22.1 (April 2022)
-* Update libraries to jakarta EE 9 (change packages javax.* to jakarta.*). Move to tomcat 10.
 * Signature improvements in workflow module. Signing with VALID will send a second SMS. 
+* GDMatrix installation packages. A package is an application that contains a set of scripts, documents, etc. that can be easily installed in any GDMatrix server.
 
 ### Release 22.2 (October 2022)
-* GDMatrix installation packages. A package is an application that contains a set of scripts, documents, etc. that can be easily installed in any GDMatrix server.
+* Build the maven project with OpenJDK 11.
+* Update libraries to jakarta EE 9 (change packages javax.* to jakarta.*). Move to tomcat 10.
 
