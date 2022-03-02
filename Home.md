@@ -108,7 +108,7 @@ One of the folders into the Matrix installation path is the [conf](https://githu
 
 `<Parameter name="matrix.config.dir" value="[MATRIX_CONF_PATH]" override="false" />`
 
-The most relevant files located into the Matrix conifiguration folder:
+The most relevant files located into the Matrix conifiguration folder are:
 
 **Web services and modules**
 
