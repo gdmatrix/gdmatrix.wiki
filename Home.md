@@ -112,7 +112,7 @@ The most relevant files located into the Matrix conifiguration folder are:
 
 **Web services and modules**
 
-* sun-jaxws.xml: Provides the endpoints details like endpoint name, implementation class and URL pattern. Endpoints not needed in an installation should be removed.
+* sun-jaxws.xml: Provides the endpoints details like endpoint name, implementation class and URL pattern. Endpoints not needed in an installation should be removed from this file.
 
 * wsdirectory: Provides the relationship between entities of each endpoint. In installations with more than one module implementation it may be needed to identify entities of one implementation from another through a prefix. This prefix is optionally specified with the "prefix" attribute. Endpoints not needed in an installation should be removed from wsdirectory.xml
 
