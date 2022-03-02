@@ -170,6 +170,6 @@ With this parameter enabled, the database tables will be created/updated automat
 `<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.adminUserId" value="[LDAP_USER]" override="false" />`  
 `<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.adminPassword" value="[LDAP_PASSWORD]" override="false" /> `
 
-### Server.xml
+### server.xml
 
 Coming soon...
