@@ -94,4 +94,43 @@ The build process generates a war file in `gdmatrix-web/target`
 
 ## Configuration
 
-TODO...
+### Matrix base path
+
+The war file can be deployed in Tomcat webapps folder or in another folder out of Tomcat hierarchy like /opt in linux systems.
+
+Once deployed the WAR, its path must be referenced in application context file (ROOT.xml) as <Context> docBase:
+
+`<Context docBase="[MATRIX_BASE_PATH]" path="">...</Context>`
+
+### Matrix configuration path
+
+One of the folders into the Matrix installation path is the [conf](https://github.com/gdmatrix/gdmatrix/tree/master/conf) folder. It contains several gdmatrix configuration files. Usually its files are configured once and no need to be modified very often. For that reason it is preferable to move it outside the Matrix path to keep the same configuration for later version installations. A common location to be moved is the /etc folder. This location has to be referenced from the application context file with “matrix.config.dir”.
+
+`<Parameter name="matrix.config.dir" value="[MATRIX_CONF_PATH]" override="false" />`
+
+The most relevant files located into the Matrix conifiguration folder:
+
+**Web services and modules**
+
+* sun-jaxws.xml: Provides the endpoints details like endpoint name, implementation class and URL pattern. Endpoints not needed in an installation should be removed.
+
+* wsdirectory: Provides the relationship between entities of each endpoint. In installations with more than one module implementation it may be needed to identify entities of one implementation from another through a prefix. This prefix is optionally specified with the "prefix" attribute. Endpoints not needed in an installation should be removed from wsdirectory.xml
+
+**Logging files**
+
+* log_svc.properties: Provides the configuration of web services message logs.
+
+* log_web.properties: Provides the configuration of web application message logs.
+
+A location where the log files will be written should be provided in both files. 
+
+**DROID and documents related configuration**
+
+* container-signature-yyyymmdd.xml.
+
+* DROID_SignatureFile_VNNN.xml.
+
+Both files are used by [DROID (Digital Record Object Identifier) library](https://github.com/digital-preservation/droid) to identify document formats and signatures. It may be downloaded manually from the [UK National archives website](https://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm) or activate the automatic download in Tomcat startup (Coming soon...). It's recommended to update these files periodically.
+
+* mimetypesmap.properties: It contains a mapping of mimetypes with file extensions and is complementary to DROID format identification. Actually it is only needed when DROID fails an identification. If it happens when Droid files are up to date must be added the problematic mapping into this file.
+
