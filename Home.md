@@ -134,3 +134,38 @@ Both files are used by [DROID (Digital Record Object Identifier) library](https:
 
 * mimetypesmap.properties: It contains a mapping of mimetypes with file extensions and is complementary to DROID format identification. Actually it is only needed when DROID fails an identification. If it happens when Droid files are up to date must be added the problematic mapping into this file.
 
+**Certificates folder**
+
+Application certificates must be placed into conf folder, usually into another folder grouping all certificates, for example /[MATRIX_CONF_PATH]/certificates folder. These certificates are needed by web application and referenced from web.xml or ROOT.xml.
+
+Secure server certificates used to configure HTTPS secure ports can be placed into tomcat folders and referenced from server.xml connectors.
+
+### The application context file (ROOT.xml)
+
+**Database connections** must be configured as context resources:
+
+`<Resource name="jdbc/matrix" auth="Container" type="javax.sql.DataSource" `  
+  `driverClassName="[driver_class]" url="[dburl]" username="[dbusername]" password="[dbpassword]" `  
+  `maxActive="10" maxIdle="5" maxWait="-1" />`
+
+An **administrator username and password** must be provided for initial configurations. It should be changed after configuration:
+
+`<Parameter name="adminCredentials.userId" value="[username]" override="false" />`  
+`<Parameter name="adminCredentials.password" value="[password]" override="false" />`
+
+**Enable database schema generation**
+
+`<Parameter name="enableDDLGeneration" value="true" override="false" />`
+
+With this parameter enabled, the database tables will be created/updated automatically and minimal data will be stored to allow to starting gdmatrix web administration.
+
+**Disable LDAP**
+
+`<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.enabled" value="false" override="false" /> ` 
+
+**Enable LDAP**
+
+`<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.enabled" value="false" override="false" />`  
+`<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.url" value="[LDAP_URL]" override="false" />`  
+`<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.adminUserId" value="[LDAP_USER]" override="false" />`  
+`<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.adminPassword" value="[LDAP_PASSWORD]" override="false" /> `
