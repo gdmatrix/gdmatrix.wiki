@@ -84,13 +84,17 @@ Since 2021, two versions are released each year. The first one (YY.1) on April a
 
 [Releases page](https://github.com/gdmatrix/gdmatrix/releases)
 
-## Installation
+## Download & build
 
 `git clone https://github.com/gdmatrix/gdmatrix`
 
 `mvn -Dmaven.test.skip=true -Pgen-binaries clean install`
 
 The build process generates a war file in `gdmatrix-web/target`
+
+## Quick installation guide
+
+Coming soon...
 
 ## Configuration
 
