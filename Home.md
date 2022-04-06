@@ -109,6 +109,7 @@ There are two options to get the deploy file:
 * OS user with write permissions.
 
 **Step 1: Clone the project**
+
 `git clone https://github.com/gdmatrix/gdmatrix`
 
 **Step 2: Build with Maven**
@@ -144,7 +145,9 @@ Place the jdbc driver jar in the `tomcat/lib` folder.
 **Step 3: DB connection configuration**
 
 Create the resource `jdbc/matrix` and `jdbc/genesys5` that point to the database schemas of the ri and g5 modules respectively.
+
 `<Resource name="jdbc/matrix" auth = "Container" type="javax.sql.DataSource" driverClassName="[driver_class]" url="[dburl]" username="[dbusername]" password="[dbpassword] "… />`
+
 `<Resource name="jdbc/genesys5" auth="Container" type="javax.sql.DataSource "driverClassName="[driver_class]" url=" [dburl]" username="[dbusername]" password="[dbpassword]" />`
 
 **Step 4: Override configuration properties.**
@@ -212,9 +215,9 @@ Take the gdmatrix-web-x.y.war file and unzip it inside [WEB_PATH].
 
 **Step 3: Point to the ROOT.xml docBase in the new web folder**
 
-`<Context docBase="[WEB_PATH]" path="">`
-`…`
-`</Context>`
+`<Context docBase="[WEB_PATH]" path="">
+…
+</Context>`
 
 **Step 4: Add changes to the new version.**
 
