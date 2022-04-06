@@ -84,96 +84,149 @@ Since 2021, two versions are released each year. The first one (YY.1) on April a
 
 [Releases page](https://github.com/gdmatrix/gdmatrix/releases)
 
+## Installation guide
+
+Files needed to deploy the application:
+
+**First time installation**
+* Deploy File (WAR)
+* Configuration Folder (Source Code)
+* JDBC Driver
+
+**Version update**
+* Deploy File (WAR)
+
+There are two options to get the deploy file: 
+
+* Download the source code via git, build it and generate the WAR. 
+* Download the latest release. 
+
 ## Download & build
 
+### Requirements 
+* [Git](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git) installed.
+* [Apache Maven](https://maven.apache.org/install.html) installed.
+* OS user with write permissions.
+
+**Step 1: Clone the project**
 `git clone https://github.com/gdmatrix/gdmatrix`
 
-`mvn -Dmaven.test.skip=true -Pgen-binaries clean install`
+**Step 2: Build with Maven**
+* gdmatrix-web build option: `mvn -Dmaven.test.skip=true clean install`
+* gdmatrix-web + apps option: `mvn -Dmaven.test.skip=true -Pgen-binaries clean install`
 
-The build process generates a war file in `gdmatrix-web/target`
+Both options generate gdmatrix-web-x.y.war in the `gdmatrix-web/target`, needed to deploy the project. 
 
-## Quick installation guide
+## Download release files.
 
-Coming soon...
+Two releases are created annually and published in the [releases section](https://github.com/gdmatrix/gdmatrix/releases). Source code and deploy file can be downloaded as an alternative to build the source code explained in the previous section.
+
+We will unzip the source code to a folder that we will refer to as [SRC_PATH] in this guide.
 
 ## Configuration
 
-### Matrix base path
+In a first installation from scratch, where there is no data yet, no tables in DB and no previous configuration files, some additional steps are required. 
 
-The war file can be deployed in Tomcat webapps folder or in another folder out of Tomcat hierarchy like /opt in linux systems.
+Otherwise, if you want to make a version update, you can skip directly to the deployment section.
 
-Once deployed the WAR, its path must be referenced in application context file (ROOT.xml) as <Context> docBase:
+**Step 1: Move configuration folder**
 
-`<Context docBase="[MATRIX_BASE_PATH]" path="">...</Context>`
+In the [SRC_PATH] folder it will find the “conf” folder containing several configuration files. 
 
-### Matrix configuration path
+It is important to keep the settings inmutable in the following version updates, so we will move this folder to a place outside the project tree as "etc/matrix/conf" or similar. This folder will be [CONF_PATH].
 
-One of the folders into the Matrix installation path is the [conf](https://github.com/gdmatrix/gdmatrix/tree/master/conf) folder. It contains several gdmatrix configuration files. Usually its files are configured once and no need to be modified very often. For that reason it is preferable to move it outside the Matrix path to keep the same configuration for later version installations. A common location to be moved is the /etc folder. This location has to be referenced from the application context file with “matrix.config.dir”.
+**Step 2: JDBC Driver**
 
-`<Parameter name="matrix.config.dir" value="[MATRIX_CONF_PATH]" override="false" />`
+Get the JDBC driver of the corresponding DBMS used.
 
-The most relevant files located into the Matrix conifiguration folder are:
+Place the jdbc driver jar in the `tomcat/lib` folder.
 
-**Web services and modules**
+**Step 3: DB connection configuration**
 
-* sun-jaxws.xml: Provides the endpoints details like endpoint name, implementation class and URL pattern. Endpoints not needed in an installation should be removed from this file.
+Create the resource `jdbc/matrix` and `jdbc/genesys5` that point to the database schemas of the ri and g5 modules respectively.
+`<Resource name="jdbc/matrix" auth = "Container" type="javax.sql.DataSource" driverClassName="[driver_class]" url="[dburl]" username="[dbusername]" password="[dbpassword] "… />`
+`<Resource name="jdbc/genesys5" auth="Container" type="javax.sql.DataSource "driverClassName="[driver_class]" url=" [dburl]" username="[dbusername]" password="[dbpassword]" />`
 
-* wsdirectory: Provides the relationship between entities of each endpoint. In installations with more than one module implementation it may be needed to identify entities of one implementation from another through a prefix. This prefix is optionally specified with the "prefix" attribute. Endpoints not needed in an installation should be removed from wsdirectory.xml
+**Step 4: Override configuration properties.**
+Using ROOT.xml you can redefine web.xml properties with the following syntax:
 
-**Logging files**
+`<Parameter name="PROPERTY_NAME" value="PROPERTY_VALUE" override="false" />`
 
-* log_svc.properties: Provides the configuration of web services message logs.
+A good example is the “matrix.config.dir” property to indicate the path to the [CONF_PATH], which would indicate as follows:
 
-* log_web.properties: Provides the configuration of web application message logs.
+`<Parameter name="matrix.config.dir" value="[CONF_PATH]" override=" false"/>`
 
-A location where the log files will be written should be provided in both files. 
+It is highly advisable not to change the web.xml and to do this in ROOT.xml to ease version updates.
 
-**DROID and documents related configuration**
+The next step is to override several properties following this syntax. For simplicity, only the name and value of each property is annotated:
 
-* container-signature-yyyymmdd.xml.
+_Administrator user settings_
+* adminCredentials.userId: Username
+* adminCredentials.password: Password
 
-* DROID_SignatureFile_VNNN.xml.
+_Enable table auto generation_ 
+* enableDDLGeneration: true
 
-Both files are used by [DROID (Digital Record Object Identifier) library](https://github.com/digital-preservation/droid) to identify document formats and signatures. It may be downloaded manually from the [UK National archives website](https://www.nationalarchives.gov.uk/aboutapps/pronom/droid-signature-files.htm) or activate the automatic download in Tomcat startup (Coming soon...). It's recommended to update these files periodically.
+It is recommended to disable the property once the database has been generated.
 
-* mimetypesmap.properties: It contains a mapping of mimetypes with file extensions and is complementary to DROID format identification. Actually it is only needed when DROID fails an identification. If it happens when Droid files are up to date must be added the problematic mapping into this file.
+_Disabling LDAP_ 
+* org.santfeliu.security.service.SecurityManager.ldap.enabled: false
 
-**Certificates folder**
+If no user directory is active, disable it.
 
-Application certificates must be placed into conf folder, usually into another folder grouping all certificates, for example /[MATRIX_CONF_PATH]/certificates folder. These certificates are needed by web application and referenced from web.xml or ROOT.xml.
+_WSDirectory URL and ports_
+* wsdirectory.url: http[s]://[HOST]:[PORT]/wsdirectory 
+* org.santfeliu.web.defaultPort: Port number
 
-Secure server certificates used to configure HTTPS secure ports can be placed into tomcat folders and referenced from server.xml connectors.
+_ContentStore configuration_
+* org.santfeliu.doc.service.DocumentManager.contentStore: Full name of the class that implements the ContentStore 
 
-### The application context file (ROOT.xml)
+ANSI standard database store:
+`org.santfeliu.doc.store.cnt.jdbc.JdbcContentStore`
 
-**Database connections** must be configured as context resources:
+Oracle database store: 
+`org.santfeliu.doc.store.cnt.jdbc.ora.OracleContentStore`
 
-`<Resource name="jdbc/matrix" auth="Container" type="javax.sql.DataSource" `  
-  `driverClassName="[driver_class]" url="[dburl]" username="[dbusername]" password="[dbpassword]" `  
-  `maxActive="10" maxIdle="5" maxWait="-1" />`
+File system store with SSH access.
+`org.santfeliu.doc.store.cnt.ssh.SSHFileContentStore`
 
-An **administrator username and password** must be provided for initial configurations. It should be changed after configuration:
+_Oracle optimizations_
+org.santfeliu.doc.service.DocumentManager.findDocumentsQueryBuilder: org.santfeliu.doc.store.docjpa.OraFindDocumentsQueryBuilder 
+org.santfeliu.cases.service.CaseManager.findCasesQueryBuilder: org.santfeliu.cases.service.OraFindCasesQueryBuilder
 
-`<Parameter name="adminCredentials.userId" value="[username]" override="false" />`  
-`<Parameter name="adminCredentials.password" value="[password]" override="false" />`
+## Deploy
 
-**Enable database schema generation**
+If the project is already configured, the next thing to do is to deploy the WAR file.
 
-`<Parameter name="enableDDLGeneration" value="true" override="false" />`
+**Step 1: Create a web folder**
 
-With this parameter enabled, the database tables will be created/updated automatically and minimal data will be stored to allow to starting gdmatrix web administration.
+It is recommended to create a web folder for each version installed and not overwrite files from previous versions. 
 
-**Disable LDAP**
+This folder can be named by incorporating the version and revision number (web-xy-Rvvv), keeping the web folders from previous versions. This way it can easily pull back a version if needed.
 
-`<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.enabled" value="false" override="false" /> ` 
+The folder created will be [WEB_PATH].
 
-**Enable LDAP**
+**Step 2: Deploy the WAR to the web folder.**
 
-`<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.enabled" value="false" override="false" />`  
-`<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.url" value="[LDAP_URL]" override="false" />`  
-`<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.adminUserId" value="[LDAP_USER]" override="false" />`  
-`<Parameter name="org.santfeliu.security.service.SecurityManager.ldap.adminPassword" value="[LDAP_PASSWORD]" override="false" /> `
+Take the gdmatrix-web-x.y.war file and unzip it inside [WEB_PATH].
 
-### server.xml
+**Step 3: Point to the ROOT.xml docBase in the new web folder**
 
-Coming soon...
+`<Context docBase="[WEB_PATH]" path="">`
+`…`
+`</Context>`
+
+**Step 4: Add changes to the new version.**
+
+If the new version incorporates changes to the configuration files or ROOT.xml settings, it will be indicated in the release notes. In this case, follow the instructions given there.
+
+### ANT folder deployment
+If it’s needed to run ANT scheduled tasks with the job module or any external scheduled task manager, it’s needed to put the gdmatrix libraries, as well as their dependencies, into a separate project folder [ANT_PATH].
+
+All these files can be obtained from the build with the “gen-binary” profile. It generates a zip in [GDMATRIX_SRC_PATH] /gdmatrix-ant/target name gdmatrix-ant-xy-deploy.zip.
+
+Unzip this zip in the [ANT_PATH] folder and create the environment variable "antDir" with the [ANT_PATH] folder as value.
+
+### Module configuration 
+
+Coming soon ...
