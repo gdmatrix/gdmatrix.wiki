@@ -27,8 +27,8 @@ There are two options to get the deploy file:
 `git clone https://github.com/gdmatrix/gdmatrix`
 
 ### Step 2: Build with Maven
-* gdmatrix-web build option: `mvn -Dmaven.test.skip=true clean install`
 * gdmatrix-web + apps option: `mvn -Dmaven.test.skip=true -Pgen-binaries clean install`
+* gdmatrix-web without apps: `mvn -Dmaven.test.skip=true clean install`
 
 Both options generate gdmatrix-web-x.y.war in the `gdmatrix-web/target`, needed to deploy the project. 
 
