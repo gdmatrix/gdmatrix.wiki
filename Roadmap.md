@@ -11,11 +11,18 @@
 * Simplify object beans configuration in CMS module. Single object bean with multiple tabs.
 * Replace MyFaces components with PrimeFaces components.
 
-### Release 22.1 (April 2022)
+### Release 22.1 (May 2022)
 * Signature improvements in workflow module. Signing with VALID will send a second SMS. 
 * GDMatrix installation packages. A package is an application that contains a set of scripts, documents, etc. that can be easily installed in any GDMatrix server.
 
-### Release 22.2 (October 2022)
+### Release 22.2 (November 2022)
 * Build the maven project with OpenJDK 11.
+* Improvements in policy module (XML signatures long terme preservation).
+* Package all desktop apps as a zip file.
+
+### Release 23.1 (April 2023)
+* New web interface based on Prime Faces components.
+
+### Release 23.2 (October 2023)
 * Update libraries to jakarta EE 9 (change packages javax.* to jakarta.*). Move to tomcat 10.
 
