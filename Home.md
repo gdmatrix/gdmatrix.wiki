@@ -68,15 +68,21 @@ The GDMatrix conceptual model is inspired by the MoReq2 specification.
 ![Conceptual model](https://www.santfeliu.cat/documents/3799811/model.png)
 
 ## Applications
-* [GDMatrix web](GDMatrix-web)
-* [GDMatrix IDE](GDMatrix-IDE)
-* [GDMatrix Client](GDMatrix-client)
+* [GDMatrix web](GDMatrix-web): GDMatrix web environment for editing objects and creating websites developed using JavaServer Faces 2.3.
+* [GDMatrix IDE](GDMatrix-IDE): GDMatrix Integrated Development Environment developed with Java Swing to create documents like workflows, forms, reports, ANT tasks or scripts than run inside GDMatrix. 
+* [GDMatrix Client](GDMatrix-client): GDMatrix desktop application developed with Java Swing for editing, scanning and signing documents.
+
+## Development environ
+* GDMatrix is based on Java standards like JSF, JAX-WS, JPA or JDBC to guarantee its longevity.
+* The project is managed with [Apache Maven](https://maven.apache.org/).
+* The GDMatrix team uses [Apache Netbeans](https://netbeans.apache.org) as the development IDE because it supports for all Java standards for free. However, any other IDE that supports maven is suitable for GDMatrix development.
 
 ## System requirements
 
-* A server with 4Gb+ RAM that supports Java version 8 (Windows, Linux or Mac)
-* A relational database with a JDBC driver (Oracle, Postgres).
-* Apache tomcat 8+ (or other J2EE web container that supports the servlet specification 3.1+) 
+* A server with 4Gb+ RAM.
+* Java version 8 or 11.
+* A relational database with a JDBC driver (like Oracle or Postgres).
+* Apache tomcat 8+ (or other J2EE web container that supports the servlet specification 3.1+). For the latest versions of GDMatrix, Apache Tomcat 9 is recommended.
 
 ## Releases
 
