@@ -56,11 +56,17 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 * [news](https://www.santfeliu.cat/wsdoc/news.html) : news
 * [forum](https://www.santfeliu.cat/wsdoc/forum.html): forums
 * [feed](https://www.santfeliu.cat/wsdoc/feed.html): feeds
+* [survey](https://www.santfeliu.cat/wsdoc/survey.html): survey management
+* [translation](https://www.santfeliu.cat/wsdoc/translation.html): automatic translation
 
 #### Data processing and analytics modules
 * [report](https://www.santfeliu.cat/wsdoc/report.html): reporting
 * [job](https://www.santfeliu.cat/wsdoc/job.html) : batch jobs
 * [sql](https://www.santfeliu.cat/wsdoc/sql.html): direct database access
+
+#### Other modules
+* [presence](https://www.santfeliu.cat/wsdoc/presence.html): presence control
+* [elections](https://www.santfeliu.cat/wsdoc/elections.html): elections
 
 ## Conceptual model
 The GDMatrix conceptual model is inspired by the MoReq2 specification.
