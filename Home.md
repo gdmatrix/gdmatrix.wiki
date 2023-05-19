@@ -20,7 +20,7 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 * Multi technology reporting module (JasperReports, TemplateReports, etc.).
 * Modular design: module interfaces are designed to admit multiple implementations.
 * Web service interface for all modules implemented with [JAX-WS](https://javaee.github.io/metro-jax-ws/).
-* Multi-platform: supported on all platforms where Java 8 is available.
+* Multi-platform: supported on all platforms where Java is available.
 * GDMatrix IDE desktop application for developing workflows, forms, scripts, reports and batch tasks.
 * GDMatrix Client desktop application for document editing, signing and scanning.
 * Open source: offered with EUPL1.1 and LGPLv3 licences.
@@ -39,7 +39,7 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 
 #### Base modules
 * [security](https://www.santfeliu.cat/wsdoc/security.html) : users and roles
-* [kernel](https://www.santfeliu.cat/wsdoc/kernel.html): person and addreces
+* [kernel](https://www.santfeliu.cat/wsdoc/kernel.html): person and territory management
 * [dic](https://www.santfeliu.cat/wsdoc/dic.html): dictionary of objects
 * [workflow](https://www.santfeliu.cat/wsdoc/security.html): workflows
 
@@ -74,14 +74,14 @@ The GDMatrix conceptual model is inspired by the MoReq2 specification.
 ![Conceptual model](https://www.santfeliu.cat/documents/3799811/model.png)
 
 ## Applications
-* [GDMatrix web](GDMatrix-web): GDMatrix web environment for editing objects and creating websites developed using JavaServer Faces 2.3.
+* [GDMatrix web](GDMatrix-web): GDMatrix web environment for object management and website creation developed using JavaServer Faces 2.3.
 * [GDMatrix IDE](GDMatrix-IDE): GDMatrix Integrated Development Environment developed with Java Swing to create documents like workflows, forms, reports, ANT tasks or scripts than run inside GDMatrix. 
-* [GDMatrix Client](GDMatrix-client): GDMatrix desktop application developed with Java Swing for editing, scanning and signing documents.
+* [GDMatrix Client](GDMatrix-client): GDMatrix desktop application developed with Java Swing to edit, scan and sign documents.
 
 ## Development environ
 * GDMatrix is based on Java standards like JSF, JAX-WS, JPA or JDBC to guarantee its longevity.
 * The project is managed with [Apache Maven](https://maven.apache.org/).
-* The GDMatrix team uses [Apache Netbeans](https://netbeans.apache.org) as the development IDE because it supports for all Java standards for free. However, any other IDE that supports maven is suitable for GDMatrix development.
+* The GDMatrix team uses [Apache Netbeans](https://netbeans.apache.org) as the development IDE because it supports all Java standards for free. However, any other IDE that supports maven is suitable for GDMatrix development.
 
 ## System requirements
 
