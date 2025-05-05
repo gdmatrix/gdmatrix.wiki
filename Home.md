@@ -41,14 +41,14 @@ It has a highly customizable web user interface based on [JSF](https://jakarta.e
 * [security](https://www.santfeliu.cat/wsdoc/security.html) : users and roles
 * [kernel](https://www.santfeliu.cat/wsdoc/kernel.html): person and territory management
 * [dic](https://www.santfeliu.cat/wsdoc/dic.html): dictionary of objects
-* [workflow](https://www.santfeliu.cat/wsdoc/security.html): workflows
+* [workflow](https://www.santfeliu.cat/wsdoc/workflow.html): workflows
 
 #### Document management modules
 * [doc](https://www.santfeliu.cat/wsdoc/doc.html): documents
 * [cases](https://www.santfeliu.cat/wsdoc/cases.html): files (case files)
 * [classif](https://www.santfeliu.cat/wsdoc/classif.html) : classification schemes
 * [policy](https://www.santfeliu.cat/wsdoc/policy.html): document/case management policies
-* [signature](https://www.santfeliu.cat/wsdoc/policy.html): digital signature generation and validation
+* [signature](https://www.santfeliu.cat/wsdoc/signature.html): digital signature generation and validation
 
 #### Web management modules
 * [cms](https://www.santfeliu.cat/wsdoc/cms.html): web structure
